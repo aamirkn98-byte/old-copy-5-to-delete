@@ -1,0 +1,98 @@
+{
+ "n": 12,
+ "fielded": [
+  "2026-11-23",
+  "2026-11-26"
+ ],
+ "satisfied": 12,
+ "rebook": {
+  "No": 6,
+  "Yes": 3,
+  "Don't remember": 3
+ },
+ "no_n": 6,
+ "yes_n": 3,
+ "no_satisfied": 6,
+ "no_used_local": 6,
+ "no_said_no_need": 4,
+ "no_next_local": 3,
+ "no_next_uc": 2,
+ "no_repair_first": 5,
+ "yes_heavy": 3,
+ "yes_next_uc": 2,
+ "reactive": 5,
+ "expected_something": 9,
+ "got_followup": 9,
+ "history_useful": 10,
+ "reminders_yes": 7,
+ "next_need_by_group": {
+  "Booked again": {
+   "Open Urban Company": 2,
+   "Try to fix the issue myself": 1
+  },
+  "Did not": {
+   "Contact a local professional": 3,
+   "Open Urban Company": 2,
+   "Try to fix the issue myself": 1
+  }
+ },
+ "encourage": {
+  "Personalised service recommendations": 4,
+  "Easier repeat booking": 3,
+  "Timely maintenance reminders": 2,
+  "Better post-service support": 2,
+  "Better visibility of available services": 1
+ },
+ "challenge": {
+  "Finding a trustworthy professional": 4,
+  "Finding someone immediately": 3,
+  "No major challenges": 2,
+  "Scheduling and coordination": 1,
+  "Uncertainty about service quality": 1,
+  "Comparing available service providers": 1
+ },
+ "discover": {
+  "Friends or family": 6,
+  "Social media advertisements": 4,
+  "Other": 1,
+  "Google search": 1
+ },
+ "age": {
+  "25–30 years": 9,
+  "18–24 years": 2,
+  "31–35 years": 1
+ },
+ "form_issue_rows": 5,
+ "hypotheses": [
+  {
+   "short": "Next need is another category",
+   "verdict": "Not tested",
+   "note": "survey did not ask which service came next"
+  },
+  {
+   "short": "Whoever answers first gets the job",
+   "verdict": "Supported",
+   "note": "all 6 non-returners later used a local provider; 3 of 6 call a local person first"
+  },
+  {
+   "short": "Returners use UC for the whole home",
+   "verdict": "Partly",
+   "note": "all 3 returners have 4+ bookings; 2 of 3 open UC first"
+  },
+  {
+   "short": "Needs are handled reactively",
+   "verdict": "Supported",
+   "note": "5 of 12 book only when something breaks"
+  },
+  {
+   "short": "Nothing after the job keeps the link",
+   "verdict": "Challenged",
+   "note": "9 of 12 did get a follow-up, but about the last job, not the next need"
+  },
+  {
+   "short": "Good job, still no return",
+   "verdict": "Supported",
+   "note": "all 6 non-returners were satisfied"
+  }
+ ]
+}

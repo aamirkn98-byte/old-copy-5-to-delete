@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.DS_Store
+# raw review text stays local (some posts name individual professionals / staff)
+engine/data/raw_reviews.csv
+engine/data/community_voices.csv
+engine/data/llm_labels.jsonl
+engine/data/llm_batches/
+engine/out/labelled.csv
+deck/deck.html
+deck/*.pdf
+deck/shot_plan_old.png
+
+# survey responses: publish aggregates only
+research/survey/responses.csv
+
+# local secrets for wrangler dev
+proxy/.dev.vars
+.dev.vars
+.wrangler/
+node_modules/
+research/tests/*_raw.jpg

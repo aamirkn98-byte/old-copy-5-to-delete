@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1416);--ink:light-dark(#14161a,#eef2f2);--muted:light-dark(#565c64,#9fb0b3);--line:light-dark(#dde2e5,#26363b);--soft:light-dark(#f2f5f5,#162125);
+  --teal:#0b5d63;--teal-t:light-dark(#0b5d63,#5cc2c9);--sun:#ffd23f;--sun-ink:#14161a;--red:light-dark(#c8102e,#ff8a80);--green:light-dark(#1e6b3a,#6fd39a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+.w{max-width:920px;margin:0 auto;padding:0 max(5vw,16px)}
+.cover{background:var(--teal);color:#fff;padding:36px 0 30px}
+.cover h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+.cover p{margin:10px 0 0;color:#d7ebec;font-size:18px;max-width:60ch}
+.due{display:inline-block;margin-top:16px;background:var(--sun);color:var(--sun-ink);border:2px solid var(--sun-ink);border-radius:10px;padding:6px 14px;font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px;border-radius:10px;background:var(--soft)}
+nav a b,.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--sun);color:var(--sun-ink);border:2px solid var(--sun-ink);font:800 13px "Inter Tight",Inter,sans-serif;flex:none}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;display:flex;gap:12px;align-items:center}
+h2 .num{width:36px;height:36px;font-size:18px;border-radius:9px}
+h3{font-size:19px;font-weight:700;margin:26px 0 10px}
+.lead{color:var(--muted);font-size:17px;margin:10px 0 0;max-width:66ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:18px}
+.facts div{background:var(--soft);border-radius:14px;padding:14px 16px}
+.facts span{display:block;font-size:13px;color:var(--muted)}
+.facts b{font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--teal);color:#fff;font-weight:600;font-size:13.5px}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+td.n{white-space:nowrap;font-weight:700;color:var(--teal-t)}
+tr.key td{background:light-dark(#fff6d6,#2a2615)}
+.say{font-style:italic}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted);font-size:15px}
+.note{background:light-dark(#fff6d6,#2a2615);border-radius:14px;padding:14px 18px;margin:18px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:6px}
+.do,.dont{border-radius:14px;padding:14px 18px;background:var(--soft)}
+.do h4,.dont h4{margin:0 0 6px;font-size:15px}
+.do h4{color:var(--green)}.dont h4{color:var(--red)}
+.do ul,.dont ul{margin:0;padding-left:20px}.do li,.dont li{margin:4px 0;font-size:15px}
+pre{background:var(--soft);border-radius:14px;padding:16px 18px;margin:0;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copybox{position:relative}
+button.copy{position:absolute;top:10px;right:10px;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.copy:hover{border-color:var(--ink)}
+a{color:var(--teal-t);font-weight:600}
+.link{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:var(--teal);color:#fff;text-decoration:none}
+.check{display:grid;gap:0;margin-top:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--teal);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+footer{padding:24px 0 48px;color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 8px}}
+@media print{nav,button.copy{display:none}section{break-inside:avoid-page}.cover{padding:18px 0}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="w">
+  <h1>Research guide: three things only you can do</h1>
+  <p>The golden set, the interviews and the MVP tests. About half a day in total, using the people who already answered your survey.</p>
+  <span class="due">Due 13 Dec, 3:59 PM IST</span>
+</div></header>
+<nav><div class="w">
+  <a href="#golden"><b>1</b>Golden set · 30 min</a>
+  <a href="#interviews"><b>2</b>Interviews · 5–6 calls</a>
+  <a href="#mvp"><b>3</b>MVP tests · 3 people</a>
+  <a href="#send"><b>4</b>Send back</a>
+</div></nav>
+
+<main class="w">
+
+<section id="golden">
+  <h2><span class="num">1</span>Golden set labelling</h2>
+  <p class="lead">You read 20 real reviews and label each one by hand, without seeing the AI's answer. The page then compares the two. This gives the "how often did the AI agree with a human?" number.</p>
+  <div class="facts">
+    <div><span>Who</span><b>You, alone</b></div>
+    <div><span>Time</span><b>About 30 minutes</b></div>
+    <div><span>Where</span><b>Engine page, step 5</b></div>
+  </div>
+  <a class="link" href="https://aamirkn98-byte.github.io/home-rebooking-study/engine/#steps">Open the engine page</a>
+
+  <h3>Steps</h3>
+  <ol class="steps">
+    <li><div><b>Go to step 5</b><span>In "How it works", click <b style="display:inline">5 Check</b> in the step bar.</span></div></li>
+    <li><div><b>Click "Label the 20 reviews"</b><span>The AI's labels stay hidden until you submit.</span></div></li>
+    <li><div><b>Label each review</b><span>Choose "Came back?" and tick every reason the writer mentions.</span></div></li>
+    <li><div><b>Click "Submit and compare"</b><span>The AI's labels appear beside yours. Take a screenshot of this table.</span></div></li>
+    <li><div><b>Click "Download my labels (CSV)"</b><span>The file is named golden_human.csv.</span></div></li>
+  </ol>
+
+  <h3>A. "Came back?" Pick one</h3>
+  <div class="scroll"><table>
+    <tr><th>Choice</th><th>Pick it when the writer…</th></tr>
+    <tr><td><b>Says they keep using it</b></td><td>says they have used it many times, for years, or always</td></tr>
+    <tr><td><b>Says they stopped</b></td><td>clearly says they quit, uninstalled or switched to someone else</td></tr>
+    <tr><td><b>First or only booking</b></td><td>talks about their first time</td></tr>
+    <tr><td><b>Not stated</b></td><td>does not say either way. This will be the most common answer</td></tr>
+  </table></div>
+  <p class="note"><b>Common trap:</b> an angry review is not the same as "stopped". "Worst service ever!" is <b>Not stated</b>. "Never using this again, going back to my local plumber" is <b>Stopped</b>.</p>
+
+  <h3>B. Reasons. Tick every one the writer mentions</h3>
+  <div class="scroll"><table>
+    <tr><th>Reason</th><th>Example wording</th></tr>
+    <tr><td>Local guy / neighbour / society</td><td>"my local plumber fixed it for less"</td></tr>
+    <tr><td>Price felt high</td><td>"too expensive", "overcharged"</td></tr>
+    <tr><td>No slot / cancelled</td><td>"professional never came", "cancelled last minute"</td></tr>
+    <tr><td>Problem after the job</td><td>"stopped working after 2 days", "no refund"</td></tr>
+    <tr><td>Upsell / parts surprise</td><td>"charged extra for parts"</td></tr>
+    <tr><td>App or support friction</td><td>"no way to reach a human", "payment failed"</td></tr>
+    <tr><td>Convenience habit (positive)</td><td>"always reliable", "my go-to"</td></tr>
+    <tr><td>Expanded to other categories (positive)</td><td>"I use it for cleaning, salon, plumbing"</td></tr>
+  </table></div>
+  <p class="lead" style="font-size:15px">Most reviews have 0 to 2 reasons. Hover over a reason on the page to see its definition.</p>
+
+  <div class="cols" style="margin-top:18px">
+    <div class="do"><h4>Do</h4><ul><li>Label only what the text says</li><li>Leave reasons empty for pure praise</li><li>Go with your first honest reading</li></ul></div>
+    <div class="dont"><h4>Don't</h4><ul><li>Ask an AI to label for you</li><li>Change answers after seeing the comparison</li><li>Worry about disagreements: they are useful evidence</li></ul></div>
+  </div>
+</section>
+
+<section id="interviews">
+  <h2><span class="num">2</span>Interviews</h2>
+  <p class="lead">Talk to 5–6 real Urban Company customers and find out what their home needed after their last booking, and who they turned to. This is the "why" the survey could not explain.</p>
+  <div class="facts">
+    <div><span>Who</span><b>5–6 survey respondents</b></div>
+    <div><span>Mix</span><b>3+ who did not book again, 2–3 who did</b></div>
+    <div><span>Time</span><b>15 minutes each</b></div>
+    <div><span>How</span><b>Phone or WhatsApp call</b></div>
+  </div>
+
+  <h3>Invite message</h3>
+  <div class="copybox"><button class="copy" data-copy="invite">Copy</button>
+<pre id="invite">Hi! Thanks for filling my Urban Company survey. I'm doing a short follow-up for my course project. Could you spare 15 minutes today or tomorrow morning for a quick call about how you handle home repairs and services? No personal details needed, and there are no right answers.</pre></div>
+
+  <h3>Open the call with</h3>
+  <p class="say">"There are no right answers. I'm not from Urban Company. Is it okay if I take notes?"</p>
+
+  <h3>The 15-minute script</h3>
+  <div class="scroll"><table>
+    <tr><th>Min</th><th>Ask</th><th>Listen for</th></tr>
+    <tr><td class="n">0–2</td><td class="say">"Who lives at home, and who usually deals with repairs?"</td><td>Household; renter or owner</td></tr>
+    <tr><td class="n">2–4</td><td class="say">"Tell me about your last Urban Company booking. What had happened? Why UC that time?"</td><td>First service; how they found UC; total bookings ever</td></tr>
+    <tr><td class="n">4–6</td><td class="say">"After the professional left, what happened over the next few days?"</td><td>What they expected; any follow-up</td></tr>
+    <tr class="key"><td class="n">6–11</td><td class="say"><b>"Since that day, what else has your home needed, big or small?"</b> For each: "How did you notice? Who did you turn to first? Why them?"</td><td><b>Which service came next, and who answered first</b></td></tr>
+    <tr><td class="n">11–13</td><td class="say">"Take the most recent one. At that moment, what did you not know?"</td><td>Is it serious? Whose job is it? Who do I need?</td></tr>
+    <tr><td class="n">13–15</td><td class="say">"Did Urban Company cross your mind then? Why, or why not?"</td><td>Their own words on returning or not</td></tr>
+  </table></div>
+  <p class="note"><b>Minutes 6–11 matter most.</b> The survey could not tell whether the next need is usually a different service. Let them list everything, even small things.</p>
+
+  <h3>Notes sheet (one per person)</h3>
+  <div class="copybox"><button class="copy" data-copy="notes">Copy</button>
+<pre id="notes">ID (R1–R6):
+City / household / rented or owned:
+First UC service and month:
+How they found UC:
+Total UC bookings ever:
+Booked again within 90 days? (yes / no; which service):
+What they expected after the job:
+Needs since then (what → who they turned to first → why):
+  1.
+  2.
+  3.
+Was the next need a different service? (yes / no):
+What they did not know at that moment:
+Did UC cross their mind? Their words:
+Best quote (exact words):
+What surprised you:</pre></div>
+
+  <div class="cols" style="margin-top:18px">
+    <div class="do"><h4>Do</h4><ul><li>Ask about real past events: "what did you do?"</li><li>Stay silent after a question</li><li>Follow up with "why?" and "then what happened?"</li><li>Write at least one quote in their exact words</li></ul></div>
+    <div class="dont"><h4>Don't</h4><ul><li>Ask "would you use…?"</li><li>Pitch the prototype before the last 5 minutes</li><li>Mention discounts or offers</li><li>Collect screenshots, invoices, addresses or phone numbers</li><li>Use real names in notes: R1 to R6 only</li></ul></div>
+  </div>
+</section>
+
+<section id="mvp">
+  <h2><span class="num">3</span>MVP testing</h2>
+  <p class="lead">Watch 3 real people use Ghar Saathi on a real problem from their own home, and write down what happens. Do it in the last 5 minutes of three of your interview calls.</p>
+  <div class="facts">
+    <div><span>Who</span><b>3 or more of your interviewees</b></div>
+    <div><span>Time</span><b>5–10 minutes each</b></div>
+    <div><span>How</span><b>Screen share, or sit beside them</b></div>
+  </div>
+  <div class="copybox" style="margin-top:16px"><button class="copy" data-copy="mvplink">Copy</button><pre id="mvplink">https://aamirkn98-byte.github.io/home-rebooking-study/mvp/</pre></div>
+
+  <h3>Say first</h3>
+  <p class="say">"I'm testing the app, not you. There are no wrong answers. Please say whatever you're thinking as you go."</p>
+
+  <h3>The tasks</h3>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Say exactly this</th><th>Write down</th></tr>
+    <tr><td><b>1. Plan</b></td><td class="say">"Tap Plan my home and answer for your own home."</td><td>Finished? Time taken. Did the list feel right? Any "Not for my home" taps?</td></tr>
+    <tr><td><b>2. Fix</b></td><td class="say">"Think of the last thing that went wrong at home. Tap Something's wrong and follow the steps."</td><td>Was the advice correct? Did it say "no booking needed" when that was true?</td></tr>
+    <tr><td><b>3. Job card</b></td><td class="say">"Tap I just got a job done for your last service."</td><td>Did the card make sense?</td></tr>
+    <tr><td><b>Optional</b></td><td class="say">"Tap Something's wrong, then Describe it in your own words, and type it the way you'd say it."</td><td>Did the AI's answer fit?</td></tr>
+  </table></div>
+  <p class="note"><b>Stay quiet.</b> Do not help unless they are stuck for a full minute. The places they struggle are your findings.</p>
+
+  <h3>Three closing questions</h3>
+  <ol class="steps">
+    <li><div><b>"What would you do next, after seeing this?"</b></div></li>
+    <li><div><b>"What would make you open this again next month?"</b></div></li>
+    <li><div><b>"What felt wrong, pushy or not useful?"</b></div></li>
+  </ol>
+
+  <h3>Save the test log</h3>
+  <p>In the app, tap the settings icon (top right), then <b>Download test log</b>, and ask them to send you the file. It holds counts of taps only, no personal data.</p>
+
+  <h3>Notes sheet (one per tester)</h3>
+  <div class="copybox"><button class="copy" data-copy="mvpnotes">Copy</button>
+<pre id="mvpnotes">User (U1–U3):
+Plan:      done / partly / not done     Comment:
+Fix:       done / partly / not done     Was the advice right?
+Job card:  done / partly / not done     Comment:
+Top problem they hit:
+Their exact words (one quote):
+What they would change:</pre></div>
+  <p class="note"><b>Negative feedback is useful.</b> Problems the testers hit are what fills the "next iteration" part of the deck.</p>
+</section>
+
+<section id="send">
+  <h2><span class="num">4</span>What to send back</h2>
+  <p class="lead">Rough notes are fine: typed text, a photo of handwriting or a voice-note transcript. Tick these off as you go.</p>
+  <div class="check">
+    <label><input type="checkbox" id="c1"><span>golden_human.csv from the engine page, plus a screenshot of the comparison</span></label>
+    <label><input type="checkbox" id="c2"><span>5–6 interview notes sheets (R1–R6), with at least 3 people who did not book again</span></label>
+    <label><input type="checkbox" id="c3"><span>3 MVP test notes sheets (U1–U3) and their test logs</span></label>
+    <label><input type="checkbox" id="c4"><span>One line on anything that surprised you or disagreed with the current problem statement</span></label>
+  </div>
+  <p class="note">If the interviews disagree with the problem statement in the deck, say so plainly. The problem statement changes to fit the evidence.</p>
+</section>
+
+<footer>Research guide for the re-booking study. No names, phone numbers, addresses or bills are collected at any step.</footer>
+</main>
+<script>
+{
+  document.querySelectorAll("button.copy").forEach((b) => b.addEventListener("click", async () => {
+    const t = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy"), 1600);
+  }));
+  // remember ticks on this device
+  document.querySelectorAll(".check input").forEach((c) => {
+    try { c.checked = localStorage.getItem("rg_" + c.id) === "1"; } catch {}
+    c.addEventListener("change", () => { try { localStorage.setItem("rg_" + c.id, c.checked ? "1" : "0"); } catch {} });
+  });
+}
+</script>
+</body>
+</html>

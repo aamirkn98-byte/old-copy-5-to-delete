@@ -1,0 +1,461 @@
+{
+ "drivers": {
+  "D01_no_trigger": {
+   "label": "No reason to come back yet",
+   "customer_side": true,
+   "desc": "Need is infrequent or not top of mind; nothing prompted a next booking"
+  },
+  "D02_category_blindspot": {
+   "label": "Didn't know / think UC does X",
+   "customer_side": true,
+   "desc": "Uses UC for one category only; unaware or does not think of it for others"
+  },
+  "D03_direct_to_pro": {
+   "label": "Went direct to the professional",
+   "customer_side": true,
+   "desc": "Saved the pro's number, called them directly next time, pro asked to book offline"
+  },
+  "D04_local_network": {
+   "label": "Local guy / neighbour / society group",
+   "customer_side": true,
+   "desc": "Uses a local provider, building staff, society WhatsApp group, family referral, maid"
+  },
+  "D05_price": {
+   "label": "Price felt high",
+   "customer_side": false,
+   "desc": "Expensive, cheaper outside, platform fee, visit charges (pricing is out of scope)"
+  },
+  "D06_pro_variance": {
+   "label": "Inconsistent professional quality",
+   "customer_side": false,
+   "desc": "Good once, bad next time; cannot get the same pro; skill varies"
+  },
+  "D07_availability": {
+   "label": "No slot / no pro / cancelled",
+   "customer_side": false,
+   "desc": "No professionals available, last-minute cancellation, long wait"
+  },
+  "D08_upsell_parts": {
+   "label": "Upsell / parts / rate card surprise",
+   "customer_side": true,
+   "desc": "Unexpected extra charges, spare parts, gas refill, 'needs repair' pressure"
+  },
+  "D09_after_service_gap": {
+   "label": "Problem after the job, hard to resolve",
+   "customer_side": true,
+   "desc": "Issue came back, redo/warranty/refund friction, support bots, no follow-up"
+  },
+  "D10_app_support": {
+   "label": "App, payment or support friction",
+   "customer_side": true,
+   "desc": "App bugs, payment, address, chatbot, can't reach a human"
+  },
+  "D11_trust_safety": {
+   "label": "Trust, safety, damage",
+   "customer_side": false,
+   "desc": "Damage to property, safety concern, behaviour"
+  },
+  "D12_habit_convenience": {
+   "label": "Convenience / reliability habit (positive)",
+   "customer_side": true,
+   "desc": "On time, hassle-free, 'my go-to', 'always use', trust built"
+  },
+  "D13_favourite_pro": {
+   "label": "Wants the same pro again (positive)",
+   "customer_side": true,
+   "desc": "Asks for same professional, rebooks a named pro"
+  },
+  "D14_multi_category": {
+   "label": "Expanded to other categories (positive)",
+   "customer_side": true,
+   "desc": "Uses UC for several services, discovered another category"
+  },
+  "D15_planned_maintenance": {
+   "label": "Planned / routine maintenance mindset",
+   "customer_side": true,
+   "desc": "Seasonal or scheduled: AC before summer, pest every 3 months, Diwali clean"
+  }
+ },
+ "stages": {
+  "need": "Deciding a service is needed / timing / trigger",
+  "booking": "Searching, choosing, slots, price shown, booking",
+  "delivery": "The visit itself: professional, quality, time, behaviour",
+  "after": "After the job: payment, rating, redo, warranty, refund, support",
+  "next_need": "A later need: same or different service, where they went"
+ },
+ "return": {
+  "repeat": "Says they have used UC more than once / regularly",
+  "lapsed": "Says they stopped, will not use again, uninstalled, switched",
+  "first": "Talks about a first or only booking",
+  "unknown": "No signal"
+ },
+ "categories": {
+  "cleaning": [
+   "clean",
+   "deep clean",
+   "sofa",
+   "bathroom",
+   "kitchen clean",
+   "carpet",
+   "cleaning"
+  ],
+  "ac_appliance": [
+   " ac ",
+   "ac service",
+   "air condition",
+   "fridge",
+   "refrigerator",
+   "washing machine",
+   "geyser",
+   "microwave",
+   "chimney",
+   "ro ",
+   "water purifier",
+   "appliance",
+   "gas refill"
+  ],
+  "plumb_elec_carp": [
+   "plumb",
+   "electrician",
+   "carpenter",
+   "tap",
+   "leak",
+   "wiring",
+   "fan install",
+   "switch",
+   "drill",
+   "door",
+   "furniture"
+  ],
+  "pest": [
+   "pest",
+   "cockroach",
+   "termite",
+   "bed bug",
+   "bedbug",
+   "mosquito"
+  ],
+  "salon_women": [
+   "salon",
+   "waxing",
+   "facial",
+   "threading",
+   "pedicure",
+   "manicure",
+   "parlour",
+   "parlor",
+   "beautician",
+   "makeup",
+   "spa"
+  ],
+  "salon_men": [
+   "haircut",
+   "hair cut",
+   "beard",
+   "men's salon",
+   "mens salon",
+   "massage"
+  ],
+  "painting": [
+   "paint",
+   "waterproof"
+  ],
+  "instahelp": [
+   "instahelp",
+   "insta help",
+   "maid",
+   "house help",
+   "10 min",
+   "15 min"
+  ],
+  "native": [
+   "native",
+   "smart lock",
+   "native ro"
+  ]
+ },
+ "rules": {
+  "D01_no_trigger": [
+   "once a year",
+   "only when needed",
+   "rarely need",
+   "haven't needed",
+   "not needed since",
+   "no need",
+   "occasional",
+   "forgot",
+   "forget"
+  ],
+  "D02_category_blindspot": [
+   "didn't know",
+   "did not know",
+   "didnt know",
+   "only use for",
+   "only for salon",
+   "only for cleaning",
+   "also provide",
+   "they also do",
+   "never knew"
+  ],
+  "D03_direct_to_pro": [
+   "his number",
+   "her number",
+   "directly",
+   "contact number",
+   "outside the app",
+   "offline",
+   "without app",
+   "personal number",
+   "call him",
+   "call her",
+   "whatsapp him"
+  ],
+  "D04_local_network": [
+   "local",
+   "neighbour",
+   "neighbor",
+   "society",
+   "watchman",
+   "building",
+   "whatsapp group",
+   "my maid",
+   "known person",
+   "justdial",
+   "nearby shop"
+  ],
+  "D05_price": [
+   "expensive",
+   "costly",
+   "overpriced",
+   "over priced",
+   "high price",
+   "price is high",
+   "cheaper",
+   "too much money",
+   "platform fee",
+   "visiting charge",
+   "visit charge",
+   "rate is high",
+   "loot",
+   "mehenga",
+   "mehnga"
+  ],
+  "D06_pro_variance": [
+   "not skilled",
+   "inexperienced",
+   "unprofessional",
+   "poor quality",
+   "bad service",
+   "not trained",
+   "worst service",
+   "didn't clean",
+   "did not clean",
+   "half done",
+   "not properly",
+   "rookie",
+   "untrained"
+  ],
+  "D07_availability": [
+   "no professional",
+   "not available",
+   "no slot",
+   "slot not",
+   "cancelled",
+   "canceled",
+   "cancel",
+   "didn't show",
+   "did not show",
+   "no show",
+   "not assigned",
+   "waited",
+   "late",
+   "delay",
+   "unavailable"
+  ],
+  "D08_upsell_parts": [
+   "spare part",
+   "parts",
+   "extra charge",
+   "extra money",
+   "gas refill",
+   "hidden",
+   "additional charge",
+   "rate card",
+   "upsell",
+   "forced to",
+   "charged extra",
+   "replacement"
+  ],
+  "D09_after_service_gap": [
+   "again after",
+   "same problem",
+   "within a week",
+   "within days",
+   "warranty",
+   "redo",
+   "re-do",
+   "rework",
+   "refund",
+   "complaint",
+   "not resolved",
+   "stopped working",
+   "came back",
+   "again started"
+  ],
+  "D10_app_support": [
+   "app is",
+   "bug",
+   "glitch",
+   "payment",
+   "customer care",
+   "customer support",
+   "chatbot",
+   "chat bot",
+   "no option",
+   "can't contact",
+   "cannot contact",
+   "no call",
+   "support team",
+   "help center",
+   "otp",
+   "login"
+  ],
+  "D11_trust_safety": [
+   "damage",
+   "broke",
+   "broken",
+   "stole",
+   "theft",
+   "unsafe",
+   "misbehav",
+   "rude",
+   "harass",
+   "scratch"
+  ],
+  "D12_habit_convenience": [
+   "always use",
+   "go-to",
+   "go to app",
+   "hassle free",
+   "hassle-free",
+   "convenient",
+   "on time",
+   "punctual",
+   "reliable",
+   "every time",
+   "never disappoint",
+   "my first choice",
+   "trust urban"
+  ],
+  "D13_favourite_pro": [
+   "same professional",
+   "same person",
+   "same partner",
+   "same beautician",
+   "same lady",
+   "same guy",
+   "book him again",
+   "book her again",
+   "favourite",
+   "favorite",
+   "request the same"
+  ],
+  "D14_multi_category": [
+   "all services",
+   "every service",
+   "all my",
+   "multiple services",
+   "many services",
+   "for everything",
+   "variety of services",
+   "different services",
+   "all home"
+  ],
+  "D15_planned_maintenance": [
+   "every year",
+   "every month",
+   "every 3 months",
+   "every three months",
+   "regular",
+   "before summer",
+   "before diwali",
+   "annual",
+   "periodic",
+   "routine",
+   "monsoon",
+   "subscription"
+  ]
+ },
+ "return_rules": {
+  "repeat": [
+   "many times",
+   "multiple times",
+   "several times",
+   "always use",
+   "regular",
+   "since years",
+   "for years",
+   "every time",
+   "2nd time",
+   "second time",
+   "third time",
+   "again and again",
+   "loyal",
+   "frequently",
+   "have been using",
+   "been using",
+   "many bookings",
+   "every month"
+  ],
+  "lapsed": [
+   "never again",
+   "never use",
+   "uninstall",
+   "uninstalling",
+   "deleted the app",
+   "last time",
+   "not using",
+   "stopped using",
+   "won't use",
+   "will not use",
+   "never book",
+   "switch to",
+   "switched to",
+   "goodbye",
+   "never recommend",
+   "never going to"
+  ],
+  "first": [
+   "first time",
+   "1st time",
+   "first booking",
+   "first experience",
+   "tried for the first"
+  ]
+ },
+ "cities": [
+  "bangalore",
+  "bengaluru",
+  "mumbai",
+  "delhi",
+  "gurgaon",
+  "gurugram",
+  "noida",
+  "pune",
+  "hyderabad",
+  "chennai",
+  "kolkata",
+  "ahmedabad",
+  "jaipur",
+  "lucknow",
+  "chandigarh",
+  "indore",
+  "kochi",
+  "dubai",
+  "singapore",
+  "thane",
+  "navi mumbai",
+  "ghaziabad"
+ ],
+ "prompt_head": "You label Indian customer feedback about Urban Company (home services) for a\nproduct team studying why customers do or do not book again within 90 days.\nLabel only what the text says. Do not infer a reason that is not written.\n\nSTAGES (pick one):\n- need: Deciding a service is needed / timing / trigger\n- booking: Searching, choosing, slots, price shown, booking\n- delivery: The visit itself: professional, quality, time, behaviour\n- after: After the job: payment, rating, redo, warranty, refund, support\n- next_need: A later need: same or different service, where they went\nRETURN SIGNAL (pick one):\n- repeat: Says they have used UC more than once / regularly\n- lapsed: Says they stopped, will not use again, uninstalled, switched\n- first: Talks about a first or only booking\n- unknown: No signal\nDRIVERS (zero or more; most texts have 0-2):\n- D01_no_trigger: No reason to come back yet - Need is infrequent or not top of mind; nothing prompted a next booking\n- D02_category_blindspot: Didn't know / think UC does X - Uses UC for one category only; unaware or does not think of it for others\n- D03_direct_to_pro: Went direct to the professional - Saved the pro's number, called them directly next time, pro asked to book offline\n- D04_local_network: Local guy / neighbour / society group - Uses a local provider, building staff, society WhatsApp group, family referral, maid\n- D05_price: Price felt high - Expensive, cheaper outside, platform fee, visit charges (pricing is out of scope)\n- D06_pro_variance: Inconsistent professional quality - Good once, bad next time; cannot get the same pro; skill varies\n- D07_availability: No slot / no pro / cancelled - No professionals available, last-minute cancellation, long wait\n- D08_upsell_parts: Upsell / parts / rate card surprise - Unexpected extra charges, spare parts, gas refill, 'needs repair' pressure\n- D09_after_service_gap: Problem after the job, hard to resolve - Issue came back, redo/warranty/refund friction, support bots, no follow-up\n- D10_app_support: App, payment or support friction - App bugs, payment, address, chatbot, can't reach a human\n- D11_trust_safety: Trust, safety, damage - Damage to property, safety concern, behaviour\n- D12_habit_convenience: Convenience / reliability habit (positive) - On time, hassle-free, 'my go-to', 'always use', trust built\n- D13_favourite_pro: Wants the same pro again (positive) - Asks for same professional, rebooks a named pro\n- D14_multi_category: Expanded to other categories (positive) - Uses UC for several services, discovered another category\n- D15_planned_maintenance: Planned / routine maintenance mindset - Seasonal or scheduled: AC before summer, pest every 3 months, Diwali clean\nCATEGORIES (zero or more): cleaning, ac_appliance, plumb_elec_carp, pest, salon_women, salon_men, painting, instahelp, native\n\nAlso: city (lowercase name if one is mentioned, else \"\"), and\nevidence: the shortest verbatim phrase (max 15 words) that justifies the main driver, else \"\".\n\nReturn ONLY a JSON array, one object per item:\n{\"id\":..., \"stage\":..., \"return\":..., \"drivers\":[...], \"categories\":[...], \"city\":\"\", \"evidence\":\"\"}\n\n"
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5d63">
+<title>Ghar Saathi</title>
+<meta name="claude:search" content="A step-by-step home-care companion for Indian households. Three guided flows: something is wrong at home, plan what the home needs in the next 90 days, and log a job just done. Answers come as a try-first checklist, who to call, and a yellow service-record sticker with dates. Teal header, white page, yellow sticker cards.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#" id="homeLink">
+    <span class="seal"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span>
+    <span><h1>Ghar Saathi</h1><small>Home-care companion</small></span>
+  </a>
+  <div class="top-right">
+    <span class="mode-pill" id="modeTxt">Built-in guide</span><span id="modeDot" hidden></span>
+    <button class="icon-btn" id="settingsBtn" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div id="view" aria-live="polite"></div>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <p class="muted">Optional. Add your own Gemini or Claude API key to describe problems in your own words. The step-by-step guide works fully without it.</p>
+    <label for="apiKey">Gemini or Claude API key (stays in this browser)
+      <input type="password" id="apiKey" placeholder="Paste key">
+    </label>
+    <p class="note">Sent only to Google (Gemini keys) or Anthropic (Claude keys). Remove it any time.</p>
+    <div class="row" style="margin-top:16px">
+      <button type="button" class="ghost sm" id="exportLog">Download test log</button>
+      <button type="button" class="ghost sm" id="clearKey">Remove key</button>
+      <button type="button" class="ghost sm" id="resetBtn">Clear my data</button>
+      <button class="primary sm" value="ok">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<footer>Concept prototype. It never books a service, contacts anyone or uses your account. Your answers stay in this browser.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

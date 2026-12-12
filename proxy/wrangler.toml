@@ -1,0 +1,8 @@
+name = "ghar-saathi-ai"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Create with: npx wrangler kv namespace create LIMITS   (then paste the id below)
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "587efcc6c53f443c971d0e8bef851258"

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-booking discovery engine</title>
+<meta name="claude:search" content="A research bulletin page for a discovery engine that reads public customer reviews of a home-services app to find why some customers book again within 90 days and others do not. It leads with a dumbbell chart of returners versus people who stopped, then walks through six steps: collect, label, correct bias, compare, check and try it. White page, serif headlines, teal and ochre chart marks.">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="mast"><div class="wrapw">
+  <a class="mark" href="../"><b>Re-booking study</b> · Discovery engine</a>
+  <nav class="links"><a href="#finding" aria-current="page">Finding</a><a href="#survey">Survey</a><a href="#steps">How it works</a><a href="../evidence/">Evidence log</a><a href="../mvp/">MVP</a></nav>
+</div></header>
+
+<section class="cover" id="finding"><div class="wrapw">
+  <div class="kick"><b>1</b>What the engine found</div>
+  <h1>Customers who come back use it for the <mark>whole home</mark>. Customers who stop used it once, then turned to <mark>someone local</mark>.</h1>
+  <p class="dek">What public reviews of a home-services app say about why customers do or do not book again within 90 days.</p>
+</div></section>
+<main class="wrapw">
+  <div class="first">
+    <figure class="exhibit" style="margin:0">
+      <div class="cap"><b>Share of reviews that mention each reason</b><span id="nCap"></span></div>
+      <div class="key"><span><i class="k-rep"></i>Says they keep using it</span><span><i class="k-lap"></i>Says they stopped</span></div>
+      <div id="dumbbell"></div>
+      <div class="axis"><span class="sp"></span><div class="ticks" id="ticks"></div><span class="sp"></span></div>
+      <p class="src">Claude labels on a stratified sample of public Google Play and App Store reviews (India). "Stopped" counts only reviews that say so explicitly. Small groups: read as direction, not size.</p>
+    </figure>
+    <aside class="figs" id="figs"></aside>
+  </div>
+
+<section class="band" id="survey" hidden>
+  <div class="kick"><b>2</b>Checked with real customers</div>
+  <h2 id="svTitle"></h2>
+  <p class="muted" id="svSub"></p>
+  <div class="svgrid">
+    <div>
+      <div class="svstats" id="svStats"></div>
+      <figure class="exhibit" style="margin:16px 0 0"><div class="cap"><b>When a new need comes up, what do you do first?</b><span id="svNs"></span></div><div id="svBars"></div><p class="src" id="svNote"></p></figure>
+    </div>
+    <figure class="exhibit" style="margin:0"><div class="cap"><b>Engine hypotheses, tested by the survey</b><span>verdict</span></div><div id="svHyp"></div><p class="src" id="svLimits"></p></figure>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="kick"><b>3</b>How it works</div>
+  <h2>How the engine got there, step by step</h2>
+  <p class="muted">Six steps. Each shows what was done and what it changed.</p>
+  <div class="stepper" role="tablist" id="stepper"></div>
+
+  <div class="panel" id="p1" role="tabpanel">
+    <div class="text">
+      <h2>Collect only what is public</h2>
+      <p id="collectLead"></p>
+      <ul class="done">
+        <li>Public review feeds and public complaint pages only</li>
+        <li>No log-ins, nothing from the company's own app or website</li>
+        <li>Reviewer names are never stored</li>
+      </ul>
+      <p class="note" id="blocked"></p>
+    </div>
+    <figure class="exhibit" style="margin:0"><div class="cap"><b>Items by source</b><span>after removing duplicates</span></div><div id="srcBars"></div></figure>
+  </div>
+
+  <div class="panel" id="p2" role="tabpanel" hidden>
+    <div class="text">
+      <h2>Label each review with one codebook</h2>
+      <p>Claude reads each review and records four things: where in the journey it sits, whether the writer says they came back, why, and which service. It has to quote the words that justify the label.</p>
+      <p class="muted" id="labelLead"></p>
+    </div>
+    <figure class="exhibit" style="margin:0"><div class="cap"><b>One real review, as the engine sees it</b><span>Google Play, 5 stars</span></div>
+      <blockquote class="review" id="exText" style="margin:0"></blockquote>
+      <dl class="tags" id="exTags"></dl>
+    </figure>
+  </div>
+
+  <div class="panel" id="p3" role="tabpanel" hidden>
+    <div class="text">
+      <h2>Correct for who speaks, and notice who doesn't</h2>
+      <p>Unhappy customers write far more. One-star reviews are weighted back down to their real share of all ratings.</p>
+      <p>People who simply never came back leave no review at all. The engine measures that gap, adds complaint-forum posts where people say what they did instead, and leaves the rest to interviews.</p>
+      <ul class="done" id="biasList"></ul>
+    </div>
+    <figure class="exhibit" style="margin:0"><div class="cap"><b>Star ratings: all ratings vs written reviews</b><span>Google Play</span></div>
+      <div class="key"><span><i class="k-rep" style="border-radius:1px"></i>All ratings</span><span><i class="k-lap" style="border-radius:1px"></i>Written reviews we read</span></div>
+      <div id="starBars"></div>
+      <p class="src" id="gapNote"></p>
+    </figure>
+  </div>
+
+  <div class="panel" id="p4" role="tabpanel" hidden>
+    <div class="text">
+      <h2>Compare the opportunities on the same footing</h2>
+      <p>Reasons are grouped into five areas. Each is scored on how often it comes up, how differently it shows up for people who return and people who leave, and whether the product can change it without touching price, offers or how professionals are managed.</p>
+      <p class="note"><b>Chosen: next-need capture.</b> It is the only in-scope area that clearly separates leavers from returners, and it is nearly invisible in app reviews. That is why the interviews focus on it.</p>
+    </div>
+    <figure class="exhibit" style="margin:0"><div class="cap"><b>Opportunity areas</b><span>share of labelled reviews</span></div><div class="scroll"><table id="oppTable"></table></div></figure>
+  </div>
+
+  <div class="panel" id="p5" role="tabpanel" hidden>
+    <div class="text">
+      <h2>Check the AI against people</h2>
+      <p>A keyword layer labels everything for comparison. Its recall is low on nuanced reasons, so findings use Claude's labels.</p>
+      <p id="auditLead"></p>
+      <p>Last check: 20 reviews labelled by hand without seeing the AI's answer.</p>
+      <div class="row"><button class="btn" id="gOpen">Label the 20 reviews</button><a class="btn ghost" href="../evidence/">Open the evidence log</a></div>
+    </div>
+    <figure class="exhibit" style="margin:0"><div class="cap"><b>Keyword layer vs Claude, by reason</b><span>Claude as reference</span></div><div class="scroll"><table id="agrTable"></table></div></figure>
+    <div id="golden" hidden style="grid-column:1/-1">
+      <h3>Label each review, then compare</h3>
+      <p class="muted small">Choose whether the writer says they came back, and tick every reason they give. The AI's labels stay hidden until you submit.</p>
+      <div id="gItems"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="gSubmit">Submit and compare</button><button class="btn ghost" id="gDownload">Download my labels (CSV)</button></div>
+      <div id="gResult" class="scroll"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p6" role="tabpanel" hidden>
+    <div class="text">
+      <h2>Try it on any review</h2>
+      <p>Paste one review per line. The keyword layer runs in your browser, and the same codebook prompt the pipeline uses runs on a hosted AI model (Gemini), so you can compare the two. You can also use your own Gemini or Claude key; it goes only to that provider and is not stored.</p>
+      <label for="tryKey" class="small muted">Gemini or Claude API key (optional)</label>
+      <input id="tryKey" type="password" placeholder="Paste key">
+    </div>
+    <div>
+      <label for="tryText" class="small muted">Reviews</label>
+      <textarea id="tryText" rows="5">Used it for AC service last summer, good job. When the bathroom tap leaked I just called our building plumber, didn't even think of the app.
+I have been using urban company for 3 years for everything, cleaning, salon, plumber. Never had to search for anyone else.</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="tryBtn">Label these</button></div>
+    </div>
+    <div id="tryOut" class="scroll" style="grid-column:1/-1"></div>
+  </div>
+  <div class="pager" id="pager"></div>
+</section>
+
+<footer>Public sources only: Google Play and App Store reviews (India), consumercomplaints.in, Trustpilot excerpts and the company's public shareholder letters. Code: <a id="repoLink" href="#">repository</a>. Student case study, not affiliated with any home-services company.</footer>
+</main>
+<script type="module" src="engine.js"></script>
+</body>
+</html>

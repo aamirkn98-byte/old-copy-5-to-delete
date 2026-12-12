@@ -1,0 +1,118 @@
+{
+  "_README": "Fill this after the interviews and MVP tests, then run: python deck/build_deck.py. Empty fields show as a visible 'TO FILL' box in the deck, so nothing unverified can slip through. Never invent entries.",
+  "file_name": "NL_UrbanCompany",
+  "links": {
+    "engine": "https://aamirkn98-byte.github.io/home-rebooking-study/engine/",
+    "mvp": "https://aamirkn98-byte.github.io/home-rebooking-study/mvp/",
+    "evidence_log": "https://aamirkn98-byte.github.io/home-rebooking-study/evidence/",
+    "interview_kit": "https://aamirkn98-byte.github.io/home-rebooking-study/kit/",
+    "repo": "https://github.com/aamirkn98-byte/home-rebooking-study"
+  },
+  "interviews": [
+    {
+      "id": "R1",
+      "city": "",
+      "household": "",
+      "anchor_category": "",
+      "returned_90d": "",
+      "lifetime_bookings": "",
+      "found_uc_via": "",
+      "key_quote": ""
+    },
+    {
+      "id": "R2",
+      "city": "",
+      "household": "",
+      "anchor_category": "",
+      "returned_90d": "",
+      "lifetime_bookings": "",
+      "found_uc_via": "",
+      "key_quote": ""
+    },
+    {
+      "id": "R3",
+      "city": "",
+      "household": "",
+      "anchor_category": "",
+      "returned_90d": "",
+      "lifetime_bookings": "",
+      "found_uc_via": "",
+      "key_quote": ""
+    },
+    {
+      "id": "R4",
+      "city": "",
+      "household": "",
+      "anchor_category": "",
+      "returned_90d": "",
+      "lifetime_bookings": "",
+      "found_uc_via": "",
+      "key_quote": ""
+    },
+    {
+      "id": "R5",
+      "city": "",
+      "household": "",
+      "anchor_category": "",
+      "returned_90d": "",
+      "lifetime_bookings": "",
+      "found_uc_via": "",
+      "key_quote": ""
+    }
+  ],
+  "hypothesis_verdicts": {
+    "H1 Next need is usually a different category": "",
+    "H2 Whoever answers 'what is this, who do I need?' gets the job": "",
+    "H3 Returners see UC as 'for the home', not one job": "",
+    "H4 Most needs are predictable but handled reactively": "",
+    "H5 Nothing after the job keeps the relationship going": "",
+    "H6 Non-return happens even after a good first job": ""
+  },
+  "research_challenged": "follow-ups do happen (9 of 12), but they look back at the last job, not ahead to the next need.",
+  "mvp_tests": [
+    {
+      "user": "U1",
+      "task1": "",
+      "task2": "",
+      "task3": "Done",
+      "top_issue": "",
+      "quote": ""
+    },
+    {
+      "user": "U2",
+      "task1": "Done",
+      "task2": "",
+      "task3": "",
+      "top_issue": "\"1 things\" typo",
+      "quote": ""
+    },
+    {
+      "user": "U3",
+      "task1": "",
+      "task2": "",
+      "task3": "Done",
+      "top_issue": "",
+      "quote": ""
+    }
+  ],
+  "next_iteration": [
+    "Fixed: heading said \"1 things\"",
+    "Monthly item reappears right after \"Already done\""
+  ],
+  "survey_verdicts": {
+    "H1 Next need is usually a different category": "Not tested",
+    "H2 Whoever answers 'what is this, who do I need?' gets the job": "Supported",
+    "H3 Returners see UC as 'for the home', not one job": "Partly",
+    "H4 Most needs are predictable but handled reactively": "Supported",
+    "H5 Nothing after the job keeps the relationship going": "Challenged",
+    "H6 Non-return happens even after a good first job": "Supported"
+  },
+  "survey_notes": {
+    "H1 Next need is usually a different category": "survey did not ask which service came next",
+    "H2 Whoever answers 'what is this, who do I need?' gets the job": "all 6 non-returners later used a local provider; 3 of 6 call a local person first",
+    "H3 Returners see UC as 'for the home', not one job": "all 3 returners have 4+ bookings; 2 of 3 open UC first",
+    "H4 Most needs are predictable but handled reactively": "5 of 12 book only when something breaks",
+    "H5 Nothing after the job keeps the relationship going": "9 of 12 did get a follow-up, but about the last job, not the next need",
+    "H6 Non-return happens even after a good first job": "all 6 non-returners were satisfied"
+  }
+}

@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI evidence log</title><meta name="claude:search" content="Sources and volume, a hand-labelled golden set, AI agreement, and every place AI output was rejected or corrected."><link rel="stylesheet" href="../engine/theme.css"></head><body>
+<header class="mast"><div class="wrapw"><a class="mark" href="../"><b>Re-booking study</b></a><nav class="links"><a href="../">Overview</a><a href="../engine/">Discovery engine</a><a href="../mvp/">MVP</a><a href="../evidence/" aria-current=page>Evidence log</a><a href="../kit/">Interview kit</a></nav></div></header>
+<section class="cover"><div class="wrapw"><h1>AI evidence log</h1><p class="dek">Sources and volume, a hand-labelled golden set, AI agreement, and every place AI output was rejected or corrected.</p></div></section>
+<main class="wrapw"><div class="evstats"><div><b>4,361</b><span>public reviews and posts analysed</span></div>
+<div><b>1,000</b><span>store reviews labelled by Claude</span></div>
+<div><b>77%</b><span>keyword layer agrees with Claude on return status</span></div>
+<div><b>5</b><span>AI outputs rejected or corrected</span></div>
+<div><b>12</b><span>real customers surveyed</span></div></div><div class="evbar"><span class="muted small">Ten parts. Use the list to jump.</span><a class="btn" href="AI_Evidence_Log.pdf">Download as one PDF</a></div><div class="evlay"><nav class="toc" aria-label="Contents"><a href="#s1"><b>1</b>Sources and volume</a><a href="#s2"><b>2</b>How the engine works</a><a href="#s3"><b>3</b>Golden set</a><a href="#s4"><b>4</b>Keyword layer vs Claude</a><a href="#s5"><b>5</b>AI output corrected</a><a href="#s6"><b>6</b>Customer survey</a><a href="#s7"><b>7</b>Impact sizing</a><a href="#s8"><b>8</b>A/B test plan</a><a href="#s9"><b>9</b>Public facts</a><a href="#s10"><b>10</b>Community notes</a></nav><div class="prose">
+<section class="band" id="s1"><h2><span class="num">1</span><span>Sources and volume analysed</span></h2>
+<div class="scroll"><table><tr><th>Source</th><th>Items</th></tr><tr><td>Google Play reviews (India, English, newest + most relevant)</td><td>3,788</td></tr><tr><td>Apple App Store reviews (India, public RSS feed, newest 500)</td><td>409</td></tr><tr><td>App Store India, older reviews curated for re-booking relevance</td><td>88</td></tr><tr><td>consumercomplaints.in</td><td>46</td></tr><tr><td>Trustpilot (IN reviewer; short excerpt)</td><td>11</td></tr><tr><td><a href='https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf'>Shareholder letter Q2 FY26</a></td><td>1 filing, read in full for facts and quotes</td></tr><tr><td><a href='https://nsearchives.nseindia.com/corporate/URBANCO_23012026153501_UC_Shareholders_Letter_23012026.pdf'>Shareholder letter Q3 FY26</a></td><td>1 filing, read in full for facts and quotes</td></tr><tr><td><a href='https://bsmedia.business-standard.com/_media/bs/data/announcements/bse/31012026/303452a6-6035-4dc6-9e0f-5c9b5a0c31ad.pdf'>Earnings call transcript Q3 FY26</a></td><td>1 filing, read in full for facts and quotes</td></tr><tr><td><a href='https://nsearchives.nseindia.com/corporate/URBANCO_16102026160706_Urban_Company_Shareholders_Letter_Q2_FY27.pdf'>Shareholder letter Q2 FY27</a></td><td>1 filing, read in full for facts and quotes</td></tr></table></div>
+<p>Total items after de-duplication and a 40-character minimum: <b>4,361</b>. Claude-labelled: <b>1,000</b> store reviews (700 signal-rich + 300 random) plus 145 community items. InstaHelp-only items excluded (outside the metric): <b>583</b>.</p>
+<p><b>Not accessible, so not used:</b></p><ul><li>Reddit (403 to scripts; workarounds not used)</li><li>Quora (403)</li><li>MouthShut (403)</li><li>YouTube comments (need JS or a logged-in API)</li><li>complaintboard.in (connection failed)</li></ul>
+<p class="muted">No logged-in pages, and nothing from the company's own app or website, was scraped. Reviews are stored without reviewer names.</p></section>
+
+<section class="band" id="s2"><h2><span class="num">2</span><span>How the engine works and what each layer is trusted for</span></h2>
+<ol><li><b>Collect</b> (collect.py): public store review feeds; community posts collected by an agent with a generic user agent, verbatim text only.</li>
+<li><b>Label</b> (codebook.py, classify.py): a 15-driver codebook. Claude (as labelling agents working from the identical prompt in <code>PROMPT.txt</code>) labelled a stratified sample; the keyword layer labels everything and is used only as a comparison and fallback.</li>
+<li><b>De-bias</b> (analyze.py): the sample is re-weighted by stratum, and store reviews by star using the public Play Store histogram (1-star: 3% of all ratings vs 58% of our text reviews).</li>
+<li><b>Compare</b>: opportunity areas get reach, returner-vs-lapsed gap, and scope.</li>
+<li><b>Validate</b> (eval.py): golden set, keyword vs AI agreement, manual audits (below).</li></ol>
+<p><b>Which AI does what:</b> the review labelling in this log was done with Claude. The live agent inside the MVP runs on Gemini (gemini-3.5-flash-lite) through a small proxy that keeps the key private, limits each tester to 30 requests an hour and fixes the model. It was tested end to end on 5 real questions: it picked the expected tool each time (problem guide, 90-day plan, job card), showed the safety steps for a gas smell, and answered "no booking needed" for a neighbour's leak.</p>
+<p>Code and data: <a href="https://github.com/aamirkn98-byte/home-rebooking-study">repository</a>. Engine: <a href="../engine/">live page</a>.</p></section>
+
+<section class="band" id="s3"><h2><span class="num">3</span><span>Golden set: about 20 items labelled by hand</span></h2><div class="todo"><b>To complete:</b> label the 20 golden-set items by hand in the <a href="../engine/#golden">engine's golden-set tab</a> (AI labels stay hidden until you submit).
+        Save the CSV as <code>engine/data/golden_human.csv</code> and run <code>python engine/eval.py && python build_site.py</code>. This section then fills itself with agreement rates and every disagreement.</div></section>
+
+<section class="band" id="s4"><h2><span class="num">4</span><span>Keyword layer vs Claude labels (per driver, Claude as reference, n=1,000)</span></h2>
+<p>Return-status agreement: <b>77%</b>. The keyword layer misses nuance: its recall is low on price, upsell, pro variance and multi-category. That is why findings use Claude labels.</p>
+<div class="scroll"><table><tr><th>Driver</th><th>Claude positives</th><th>Keyword positives</th><th>Keyword precision</th><th>Keyword recall</th></tr><tr><td>D01_no_trigger</td><td>0</td><td>5</td><td>0.0</td><td>–</td></tr><tr><td>D02_category_blindspot</td><td>2</td><td>2</td><td>0.0</td><td>0.0</td></tr><tr><td>D03_direct_to_pro</td><td>3</td><td>17</td><td>0.12</td><td>0.67</td></tr><tr><td>D04_local_network</td><td>20</td><td>35</td><td>0.54</td><td>0.95</td></tr><tr><td>D05_price</td><td>107</td><td>34</td><td>0.68</td><td>0.21</td></tr><tr><td>D06_pro_variance</td><td>28</td><td>77</td><td>0.03</td><td>0.07</td></tr><tr><td>D07_availability</td><td>199</td><td>217</td><td>0.65</td><td>0.7</td></tr><tr><td>D08_upsell_parts</td><td>93</td><td>49</td><td>0.67</td><td>0.35</td></tr><tr><td>D09_after_service_gap</td><td>136</td><td>124</td><td>0.7</td><td>0.64</td></tr><tr><td>D10_app_support</td><td>275</td><td>200</td><td>0.74</td><td>0.54</td></tr><tr><td>D11_trust_safety</td><td>54</td><td>44</td><td>0.68</td><td>0.56</td></tr><tr><td>D12_habit_convenience</td><td>77</td><td>103</td><td>0.38</td><td>0.51</td></tr><tr><td>D13_favourite_pro</td><td>12</td><td>7</td><td>0.71</td><td>0.42</td></tr><tr><td>D14_multi_category</td><td>22</td><td>8</td><td>0.38</td><td>0.14</td></tr><tr><td>D15_planned_maintenance</td><td>2</td><td>16</td><td>0.0</td><td>0.0</td></tr></table></div></section>
+
+<section class="band" id="s5"><h2><span class="num">5</span><span>Where AI output was rejected or corrected, and why</span></h2>
+<ol class="fixes">
+<li><b>Corrected: Claude over-labelled "lapsed".</b> I read 20 random items Claude marked <i>lapsed</i>: 20 random Claude-lapsed items read by hand: 10 explicitly said they stopped or switched; 10 were complaints only. Examples are "Never recommend UC…" (an opinion, not behaviour) and a user who uninstalled <i>before</i> ever booking (not a customer). <b>Fix:</b> the comparison now uses a strict lapsed group (the Claude label plus an explicit stop or switch phrase): 36 of 63. Both versions are kept in <code>summary.json</code>. The direction of the findings held; the local-provider gap grew.</li>
+<li><b>Rejected: "customers leave because professionals take them off-platform".</b> The community agent surfaced vivid quotes of pros offering personal numbers, and it was tempting to make this the headline. In the representative store sample it appears in 3 of 1,000 labelled reviews; management's Q3 FY26 letter calls disintermediation "not material"; and when it happens it is started by the professional, which is pro management and outside this brief. It was kept as a minor theme, not the problem.</li>
+<li><b>Corrected scope: raw themes were dominated by InstaHelp.</b> The first theme ranking put availability and cancellations on top, but much of that is InstaHelp (quick-service housekeeping), which the metric excludes. 583 InstaHelp-only items were removed before scoring.</li>
+<li><b>Corrected framing of the 84% figure.</b> AI research summaries and the brief use "84% of NTV on repeat customers". The company's own wording is "share of repeat users in total NTV … ~84% in 9M FY26", for India consumer services excluding InstaHelp. It is a share of <i>value</i>, not the share of customers who return within 90 days, so it is not used as a baseline for this metric.</li>
+<li><b>Known limitation: truncated reading.</b> One labelling batch read only the first ~380 characters of long reviews, and spot checks found a missed "I have booked around 50…" (should be <i>repeat</i>). Long reviews may therefore have missed drivers; this lowers recall, not precision.</li>
+</ol></section>
+
+<section class="band" id="s6"><h2><span class="num">6</span><span>Customer survey (n=12): primary research</span></h2>
+<p>A 20-question survey of Urban Company customers, fielded 2026-11-23 to 2026-11-26. No names, phone numbers or addresses were collected. Raw answers stay private; only these totals are published.</p>
+<div class="scroll"><table><tr><th>Finding</th><th class="num">Count</th></tr>
+<tr><td>Satisfied or extremely satisfied with UC</td><td class="num">12 of 12</td></tr>
+<tr><td>Booked again within 90 days (yes / no / don't remember)</td><td class="num">3 / 6 / 3</td></tr>
+<tr><td>Non-returners who were satisfied</td><td class="num">6 of 6</td></tr>
+<tr><td>Non-returners who later used a local provider</td><td class="num">6 of 6</td></tr>
+<tr><td>Non-returners who said "no further service requirement"</td><td class="num">4 of 6</td></tr>
+<tr><td>Non-returners whose first move at a new need is a local professional</td><td class="num">3 of 6</td></tr>
+<tr><td>Non-returners whose first job was a repair (plumbing, electrical, appliance)</td><td class="num">5 of 6</td></tr>
+<tr><td>Returners with 4 or more bookings</td><td class="num">3 of 3</td></tr>
+<tr><td>Book services only when something breaks</td><td class="num">5 of 12</td></tr>
+<tr><td>Received a follow-up after the job</td><td class="num">9 of 12</td></tr>
+<tr><td>Find a single service history useful</td><td class="num">10 of 12</td></tr>
+<tr><td>Say maintenance reminders would bring them back (yes or depends)</td><td class="num">7 of 12</td></tr></table></div>
+<h3>What would most encourage them to choose UC next time</h3><div class="scroll"><table><tr><th>Answer</th><th class="num">Count</th></tr><tr><td>Personalised service recommendations</td><td class='num'>4</td></tr><tr><td>Easier repeat booking</td><td class='num'>3</td></tr><tr><td>Timely maintenance reminders</td><td class='num'>2</td></tr><tr><td>Better post-service support</td><td class='num'>2</td></tr><tr><td>Better visibility of available services</td><td class='num'>1</td></tr></table></div>
+<h3>How it changed the problem definition</h3>
+<ul><li><b>Supported:</b> non-return happens after good jobs (all non-returners satisfied); the need still arises and goes to someone local (all used a local provider, although most said they had no further need).</li>
+<li><b>Challenged and corrected:</b> the engine assumed the app "goes quiet" after a job. 9 of 12 did get a follow-up, so the problem statement now says follow-ups look back at the last job instead of ahead to the next need.</li>
+<li><b>Not tested:</b> whether the next need is usually a different category; interviews must cover this.</li></ul>
+<h3>Limits and corrections</h3>
+<ul><li>Small, convenience sample: 25–30 years 9, 18–24 years 2, 31–35 years 1; first heard of UC via friends or family 6, social media advertisements 4, other 1, google search 1. Read as direction, not size.</li>
+<li>Form had no skip logic: 5 people who did not book again also answered "why did you book again?". Each reason question is read only for the group it applies to.</li>
+<li>The reminder and history questions name the solution, so their high "yes" counts overstate demand; the MVP tests measure real use instead.</li>
+<li>Self-reported "booked again within 90 days" (3 people don't remember); interviews still need to explain the why.</li></ul></section>
+
+<section class="band" id="s7"><h2><span class="num">7</span><span>Impact sizing (a model, not a measurement)</span></h2>
+<p>How much could Ghar Saathi move the 90-day re-booking rate? Uplift = share who do not return today × share of those with a home need inside 90 days that goes elsewhere × share who set up Ghar Saathi × share of those needs it brings to UC.</p>
+<div class="scroll"><div class="scroll"><table><tr><th>Scenario</th><th class="num">Do not return today</th><th class="num">Have a need that goes elsewhere</th><th class="num">Set up Ghar Saathi</th><th class="num">Need captured by UC</th><th class="num">Uplift in 90-day re-booking</th></tr><tr><td><b>Low</b></td><td class='num'>70%</td><td class='num'>30%</td><td class='num'>15%</td><td class='num'>20%</td><td class='num'><b>+0.6 pts</b></td></tr><tr><td><b>Base</b></td><td class='num'>70%</td><td class='num'>50%</td><td class='num'>25%</td><td class='num'>30%</td><td class='num'><b>+2.6 pts</b></td></tr><tr><td><b>High</b></td><td class='num'>70%</td><td class='num'>70%</td><td class='num'>35%</td><td class='num'>40%</td><td class='num'><b>+6.9 pts</b></td></tr></table></div></div>
+<ul><li><b>Do not return today (70%)</b> follows from the assumed 30% baseline used in the A/B plan. The real baseline is not public.</li>
+<li><b>Need that goes elsewhere:</b> in the survey all 6 non-returners later used a local provider, but not necessarily within 90 days, so the model uses 30–70%, not 100%.</li>
+<li><b>Set-up and capture rates</b> are assumptions with no data behind them yet. They are the first things the A/B test measures.</li>
+<li>The base case (about +2.6 points) is why the A/B test is sized to detect +2 points. On the company's roughly 3.1 million new users in three quarters (Q2 FY27 letter), each point is tens of thousands of extra returning households a year.</li></ul></section>
+
+<section class="band" id="s8"><h2><span class="num">8</span><span>A/B test plan (planned, not run)</span></h2>
+<p><b>Status:</b> no A/B test has been run. It needs real users, random assignment and the company's booking data over 90+ days, which a student MVP does not have. This is the design the company would use to prove the effect before rollout. The MVP user tests (Part 6) check usability, not impact.</p>
+<div class="scroll"><table><tr><th>Element</th><th>Design</th></tr>
+<tr><td>Hypothesis</td><td>Offering Ghar Saathi right after a customer's first completed core booking raises the share who complete another valid booking within 90 days, mainly through cross-category bookings.</td></tr>
+<tr><td>Unit and split</td><td>Household (not session, so one home never sees both versions), randomised 50/50 at the moment the anchor booking completes. Intent-to-treat: everyone assigned to B counts, whether or not they open the feature.</td></tr>
+<tr><td>Eligibility</td><td>First completed booking in a core category (InstaHelp excluded, as in the metric), in cities where the planned categories are served.</td></tr>
+<tr><td>A (control)</td><td>Today's post-job experience.</td></tr>
+<tr><td>B (treatment)</td><td>Job card at the post-job moment, leading to the 90-day plan and the "Something's wrong?" guide.</td></tr>
+<tr><td>Primary metric</td><td>90-day re-booking rate (valid later booking within 90 days; redos, warranty claims and refunds excluded).</td></tr>
+<tr><td>Secondary</td><td>Cross-category second booking rate; time to second booking; next-need capture (from a short in-app needs survey to both groups); profile set-up and triage use (B only).</td></tr>
+<tr><td>Guardrails</td><td>Cancel, redo and refund rate of second bookings; share of triages answered "no pro needed" (must hold); complaint rate; notification and reminder opt-outs; app uninstalls.</td></tr>
+<tr><td>Sample size</td><td>Two-sided test, alpha 0.05, power 80%. The real 90-day baseline is not public, so these use an <b>assumed</b> baseline: at 30%, detecting +2 points needs about <b>8,400 households per group</b>; +1 point needs about 33,300 per group. At 25% or 35%, +2 points needs about 7,500 or 9,000 per group.</td></tr>
+<tr><td>Duration</td><td>About 2 weeks of enrolment (a full weekly cycle; the company added about 3.1 million new users in three quarters, per its Q2 FY27 shareholder letter), then a fixed 90-day observation window per household. No early stopping on peeks.</td></tr>
+<tr><td>Read-outs</td><td>Pre-registered splits: service category of the anchor, city and climate zone, household type, first acquisition channel. Watch seasonality: a monsoon-month cohort sees different needs from a winter one.</td></tr>
+<tr><td>Decision rule</td><td>Ship if the primary metric improves with significance and no guardrail worsens beyond its threshold. If engagement is high but re-booking does not move, the problem diagnosis is wrong, not the UI.</td></tr>
+<tr><td>Risks to validity</td><td>Novelty effect (compare weeks 1–2 with weeks 3–12 of usage); spill-over between flatmates (household randomisation); supply limits capping bookings in B (track fill rate in both groups).</td></tr>
+</table></div></section>
+
+<section class="band" id="s9"><h2><span class="num">9</span><span>Public facts used (verified against filings)</span></h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Figure (quoted)</th>
+<th>Period</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeat share of NTV (the "84%")</td>
+<td>"The share of repeat users in total NTV has grown from 72% in FY22 to ~84% in 9M FY26". Table "Share of retained users in NTV": 72.1% / 76.5% / 79.9% / 82.0% / 84.2%</td>
+<td>FY22 to 9M FY26, ICS only</td>
+<td>L3 p.18</td>
+</tr>
+<tr>
+<td>Same series, earlier cut</td>
+<td>84.9%</td>
+<td>H1 FY26</td>
+<td>L2 p.18</td>
+</tr>
+<tr>
+<td>RHP-based version</td>
+<td>"~76.4% of NTV was generated through retained customers [FY23]... ~82% in FY25 and stands at ~86% as of Q1FY26" (ex Native)</td>
+<td>FY23 to Q1 FY26</td>
+<td>ICICI p.1</td>
+</tr>
+<tr>
+<td>Annual transacting users (ATU), consolidated</td>
+<td>6,788k (FY25), 8,429k (FY26), 9,963k (Q2 FY27, TTM)</td>
+<td>FY25 to Q2 FY27</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>ATU, ICS</td>
+<td>3.85M (Mar-22), 4.76M, 5.59M, 6.54M (Mar-25), 7.28M (Dec-25); "added ~1 million ATUs annually"</td>
+<td>FY22 to Dec 2025</td>
+<td>L3 Q5</td>
+</tr>
+<tr>
+<td>Spend per transacting user, ICS</td>
+<td>INR 3,349 (FY22), 3,786, 3,959, 4,079 (FY25), 4,123 (CY25); "~7% CAGR"; growth expected "predominantly from higher transaction frequency"</td>
+<td>FY22 to CY25</td>
+<td>L3 Q5</td>
+</tr>
+<tr>
+<td>NTV cohort curves (services, ex KSA and Native; Y0 = 100%)</td>
+<td>Sep'21 cohort: Y1 80.7%, Y2 72.1%, Y3 74.7%, Y4 78.4%, Y5 91.4%. Sep'23: 75.2%, 71.6%, 80.0%. Sep'24: 78.3%, 79.9%. Sep'25: Y1 88.7%</td>
+<td>TTM cohorts to Sep 2026</td>
+<td>L7 p.6-7</td>
+</tr>
+<tr>
+<td>New users</td>
+<td>"new user acquisition 3.1 million over the last three quarters, up 46% YoY"</td>
+<td>Q4 FY26 to Q2 FY27</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>Orders / AOV, consolidated</td>
+<td>24.49M orders, AOV INR 1,336 (FY25); 33.57M orders, net order value INR 1,278 (FY26)</td>
+<td>FY25, FY26</td>
+<td>L2, L7</td>
+</tr>
+<tr>
+<td>Average rating</td>
+<td>"average ratings of 4.79/5.0"</td>
+<td>Q3 FY26</td>
+<td>L3 Q1</td>
+</tr>
+<tr>
+<td>Category growth</td>
+<td>Cleaning and Pest Control "strongest and most consistent growth driver, benefiting from high repeat usage"; Beauty "more mature growth profile"; Appliances moderated due to "weather-driven demand softness in Q1 FY26"</td>
+<td>9M FY26</td>
+<td>L3 Q6</td>
+</tr>
+<tr>
+<td>Category count</td>
+<td>"60+ service categories", "500+ Micro-geographies"</td>
+<td>Q3 FY26</td>
+<td>L3 Q7</td>
+</tr>
+<tr>
+<td>Native</td>
+<td>NTV INR 97 Cr (+164% YoY), "water purifiers and electronic door locks"; M2 purifier "two-year, no-questions-asked warranty"</td>
+<td>Q2 FY26</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>InstaHelp: what</td>
+<td>Launched "in select micro-markets of Mumbai in February 2025 to address the daily cleaning and housekeeping needs ... when regular domestic help is unavailable"</td>
+<td>2025</td>
+<td>L2 Q18</td>
+</tr>
+<tr>
+<td>InstaHelp: cities</td>
+<td>"Mumbai, Delhi NCR, Hyderabad, Bengaluru, Kolkata and Pune"</td>
+<td>Oct 2025</td>
+<td>L2 Q18</td>
+</tr>
+<tr>
+<td>InstaHelp: price</td>
+<td>Launch "as low as" INR 49/hour (Mumbai pilot, as "Insta Maids", renamed after backlash)</td>
+<td>Mar 2025</td>
+<td>https://inc42.com/?p=504855</td>
+</tr>
+<tr>
+<td>InstaHelp: unit data</td>
+<td>468K orders in Oct 2025, net order value INR 184 (gross INR 362, discounts INR 178/order)</td>
+<td>Oct 2025</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>InstaHelp: scale</td>
+<td>1.61M orders, NTV INR 28 Cr; loss/order INR (381)</td>
+<td>Q3 FY26</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>InstaHelp: scale</td>
+<td>"grew orders 63% QoQ to 6.2 million"; "45% of new users to the platform now come through it" (where it runs with core)</td>
+<td>Q2 FY27</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>InstaHelp competition</td>
+<td>InstaHelp 49.2%, Snabbit 36.4%, Pronto 14.3% (orders)</td>
+<td>Feb 2026</td>
+<td>https://startupfeed.in/urban-companys-instahelp-hits-1-mn-monthly-bookings-but-at-rs-381-loss-per-order-can-it-win-indias-instant-home-services-war/ (press estimate)</td>
+</tr>
+<tr>
+<td>City concentration</td>
+<td>"top 8 cities accounted for 80%+ of our India Consumer Services business revenues"; 47 Indian cities</td>
+<td>H1 FY26</td>
+<td>L2 Q8</td>
+</tr>
+<tr>
+<td>City concentration</td>
+<td>"top 10 cities ... contributed over 90% of overall net NTV. Bengaluru ... ~20% of NTV"</td>
+<td>Q3 FY26</td>
+<td>L3 Q7</td>
+</tr>
+<tr>
+<td>Tier 2 / penetration</td>
+<td>"Tier 2 cities, growing 37% YoY"; "Penetration in our largest categories in the Top 8 cities remains below 10%"</td>
+<td>Q2 FY27</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>International</td>
+<td>UAE+Singapore ATU 263K (Dec 2025); assortment "led by weekly/ fortnightly home cleaning, followed by beauty"; KSA via 50:50 JV with SMASCO from 1 Jan 2025</td>
+<td>Q3 FY26</td>
+<td>L3 Q15-16, L2</td>
+</tr>
+<tr>
+<td>Households</td>
+<td>"UC served ~4 million households in FY25", ~8% of a SAM of ~53M households</td>
+<td>FY25</td>
+<td>L3 Q4</td>
+</tr>
+<tr>
+<td>Market size (TAM)</td>
+<td>"~INR 500,000 Cr. in FY25 ... to ~INR 800,000 Cr. by FY30"; "largely unorganised, fragmented and offline, with online penetration of less than 1%"</td>
+<td>FY25</td>
+<td>L3 Q4 (cites RHP industry report)</td>
+</tr>
+<tr>
+<td>Online adoption</td>
+<td>"only ~2% of Indian households used online home services in CY2024", vs &gt;50% US, ~21% China</td>
+<td>CY24</td>
+<td>L3 Q4</td>
+</tr>
+<tr>
+<td>SAM</td>
+<td>INR 205,000 Cr; "Daily cleaning &amp; Cooks ... ~42% of this SAM"</td>
+<td>FY25</td>
+<td>L3 Q4</td>
+</tr>
+<tr>
+<td>Segment sizes</td>
+<td>Beauty and wellness Rs 575-600bn; cleaning Rs 930-945bn; pest control Rs 55-57bn; appliance service Rs 165-170bn</td>
+<td>FY25</td>
+<td>ICICI p.3 (from RHP)</td>
+</tr>
+<tr>
+<td>Service warranty</td>
+<td>Service pages say "30 days warranty for all repairs"; paid "1 year Extended Warranty" covers repair requests "within 12 months of 1st repair"</td>
+<td>current pages</td>
+<td>https://www.urbancompany.com/extended-warranty/tnc</td>
+</tr>
+<tr>
+<td>Subscription caps</td>
+<td>Member discount capped at "4 times the cost of subscription"; per booking max "₹300 or the subscription price ... whichever is lower"</td>
+<td>current page</td>
+<td>https://urbancompany.com/subscription-fair-usage/india</td>
+</tr>
+<tr>
+<td>Play Store rating</td>
+<td>4.8 stars, "21.6L reviews" (~2.16M), 10M+ downloads, updated Dec 4, 2026</td>
+<td>accessed 2026-12-10</td>
+<td>https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap</td>
+</tr>
+<tr>
+<td>App Store (India) rating</td>
+<td>4.8, 1.3M ratings</td>
+<td>accessed 2026-12-10</td>
+<td>https://apps.apple.com/in/app/urban-company/id1032480595</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="band" id="s10"><h2><span class="num">10</span><span>Community collection notes</span></h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Rows kept</th>
+<th>Pool screened</th>
+<th>How collected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App Store India reviews of the Urban Company app (Apple's public RSS feed, not UC's site)</td>
+<td>105</td>
+<td>986 reviews (10 pages "most recent" + 10 pages "most helpful")</td>
+<td>curl with a generic user agent, JSON parsed, keyword screen, then hand-picked</td>
+</tr>
+<tr>
+<td>consumercomplaints.in (Urban Company brand page)</td>
+<td>47</td>
+<td>1,200 complaints (listing pages 1-60, 2016 to Dec 2026)</td>
+<td>curl with a generic user agent, HTML parsed, keyword screen, then hand-picked</td>
+</tr>
+<tr>
+<td>Trustpilot (urbancompany.com, India reviewers only)</td>
+<td>12</td>
+<td>about 80 reviews (pages 1-4)</td>
+<td>WebFetch. Its summariser returns quotes of 120 characters or fewer, so these rows are short excerpts. They were not checked against raw HTML.</td>
+</tr>
+<tr>
+<td>Voxya</td>
+<td>0</td>
+<td>5 complaints</td>
+<td>Public pages read. Every complaint was about a one-off service failure and none said anything about re-booking.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>164</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>By year: 2026 68, 2025 6, 2024 12, 2023 15, 2022 25, 2021 24, 2020 10, 2019 and earlier 4.
+By category: General/multi-service 44, AC 27, InstaHelp/maid 27, Cleaning 17, Salon 16, Appliance repair 12, Painting 6, Electrician 5, Water purifier 3, Plumbing 3, Pest 2, Massage 2.</p>
+<p><strong>City:</strong> blank for 139 rows. The column is filled only when the text names a city. App Store and Trustpilot reviews carry no location. On consumercomplaints.in, a profile location of "Gurgaon" was ignored because it looks like a default (245 of 1,200 complaints showed it). UC's own replies from its Gurgaon office were also removed before city detection.</p>
+<p><strong>Category:</strong> assigned by keyword rules on the text. If three or more service types are mentioned, the row is "General/multi-service". This column is a rough tag only.</p>
+<p><strong>Text:</strong> verbatim. The <code>[...]</code> prefix is the review or complaint title. <code>...</code> marks where an excerpt of a long post (600 characters max) starts or ends. Complainant names and emails are replaced with <code>[name]</code> / <code>[email]</code>. Names of service professionals that appear in the text were left in. <code>o[censored]rban</code> and <code>[protected]</code> are the forum's own masking.</p>
+<p><strong>App Store URLs:</strong> they point to Apple's public review feed (<code>itunes.apple.com/in/rss/customerreviews/id=1032480595/json</code>) with <code>#review-&lt;id&gt;</code> added. That anchor is the Apple review id and is not a live page anchor. The "most recent" feed only holds the latest ~500 reviews, so older items came from the "most helpful" feed.</p>
+<h2>Blocked or unavailable sources</h2>
+<ul>
+<li><strong>Reddit: blocked. No Reddit rows.</strong></li>
+<li><code>reddit.com/search.json</code> returned HTTP 403 to the generic research user agent.</li>
+<li>WebFetch: "unable to fetch from www.reddit.com".</li>
+<li>A retry with a browser user agent and the third-party Reddit archives (pullpush, arctic-shift) were refused by the session's permission policy as a workaround to Reddit's block, so they were not used.</li>
+<li>Web search with <code>site:reddit.com</code> returned no Reddit threads.</li>
+<li>The subreddit-level material this brief targets is therefore missing: r/bangalore, r/mumbai, r/IndianHomeOwners and the others. That includes society WhatsApp groups, building maintenance staff, the "forgot the app" theme and maid/didi referrals.</li>
+<li><strong>Quora:</strong> HTTP 403 for both curl and WebFetch.</li>
+<li><strong>MouthShut:</strong> HTTP 403 for both curl and WebFetch.</li>
+<li><strong>Trustpilot:</strong> 403 to curl. WebFetch works but only gives short excerpts (see above).</li>
+<li><strong>YouTube comments:</strong> not attempted. They load only through JavaScript or a logged-in API, so they can't be read as a public page.</li>
+<li><strong>complaintboard.in:</strong> connection failed.</li>
+<li><strong>Google Play reviews:</strong> not attempted. Play is outside the source list and needs scraping.</li>
+</ul>
+<p><strong>Bias warning:</strong> with Reddit and Quora out, the dataset leans heavily toward complaints. Complaint forums and 1-star app reviews over-represent failures and under-represent quiet churn, such as people who simply stopped opening the app or moved to a local person. Read any theme frequencies with that in mind.</p></section>
+</div></div><script>const L=[...document.querySelectorAll('.toc a')],T=L.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)L.forEach((a,i)=>a.classList.toggle('on',T[i]===x.target))}),{rootMargin:'-20% 0px -70% 0px'});
+T.forEach(t=>t&&io.observe(t));</script>
+<footer>Student case study on public sources only. Not affiliated with any home-services company.</footer></main></body></html>

@@ -1,0 +1,598 @@
+{
+  "volume": {
+    "by_source": {
+      "play_store": 3788,
+      "app_store": 409,
+      "App Store India, older reviews curated for re-booking relevance": 88,
+      "consumercomplaints.in": 46,
+      "Trustpilot (IN reviewer; short excerpt)": 11
+    },
+    "total_items": 4361,
+    "llm_labelled": 1000,
+    "instahelp_only_excluded": 583
+  },
+  "bias": {
+    "population_star_share": {
+      "1": 0.028,
+      "2": 0.004,
+      "3": 0.011,
+      "4": 0.093,
+      "5": 0.863
+    },
+    "sample_star_share": {
+      "1": 0.583,
+      "5": 0.261,
+      "4": 0.056,
+      "3": 0.051,
+      "2": 0.048
+    },
+    "star_weight": {
+      "1": 0.048,
+      "2": 0.084,
+      "3": 0.218,
+      "4": 1.672,
+      "5": 3.301
+    },
+    "note": "Play Store histogram of all ratings vs. our review sample; 1-star reviews are over-represented in text reviews and are down-weighted."
+  },
+  "drivers": [
+    {
+      "code": "D01_no_trigger",
+      "label": "No reason to come back yet",
+      "customer_side": true,
+      "desc": "Need is infrequent or not top of mind; nothing prompted a next booking",
+      "n": 0,
+      "raw_share": 0.0,
+      "weighted_share": 0.0,
+      "share_in_repeat": 0.0,
+      "share_in_lapsed": 0.0,
+      "share_in_lapsed_loose": 0.0
+    },
+    {
+      "code": "D02_category_blindspot",
+      "label": "Didn't know / think UC does X",
+      "customer_side": true,
+      "desc": "Uses UC for one category only; unaware or does not think of it for others",
+      "n": 2,
+      "raw_share": 0.002,
+      "weighted_share": 0.003,
+      "share_in_repeat": 0.014,
+      "share_in_lapsed": 0.0,
+      "share_in_lapsed_loose": 0.0
+    },
+    {
+      "code": "D03_direct_to_pro",
+      "label": "Went direct to the professional",
+      "customer_side": true,
+      "desc": "Saved the pro's number, called them directly next time, pro asked to book offline",
+      "n": 3,
+      "raw_share": 0.004,
+      "weighted_share": 0.0,
+      "share_in_repeat": 0.014,
+      "share_in_lapsed": 0.0,
+      "share_in_lapsed_loose": 0.0
+    },
+    {
+      "code": "D04_local_network",
+      "label": "Local guy / neighbour / society group",
+      "customer_side": true,
+      "desc": "Uses a local provider, building staff, society WhatsApp group, family referral, maid",
+      "n": 20,
+      "raw_share": 0.025,
+      "weighted_share": 0.005,
+      "share_in_repeat": 0.0,
+      "share_in_lapsed": 0.194,
+      "share_in_lapsed_loose": 0.143
+    },
+    {
+      "code": "D05_price",
+      "label": "Price felt high",
+      "customer_side": false,
+      "desc": "Expensive, cheaper outside, platform fee, visit charges (pricing is out of scope)",
+      "n": 107,
+      "raw_share": 0.131,
+      "weighted_share": 0.054,
+      "share_in_repeat": 0.042,
+      "share_in_lapsed": 0.194,
+      "share_in_lapsed_loose": 0.175
+    },
+    {
+      "code": "D06_pro_variance",
+      "label": "Inconsistent professional quality",
+      "customer_side": false,
+      "desc": "Good once, bad next time; cannot get the same pro; skill varies",
+      "n": 28,
+      "raw_share": 0.034,
+      "weighted_share": 0.01,
+      "share_in_repeat": 0.181,
+      "share_in_lapsed": 0.056,
+      "share_in_lapsed_loose": 0.048
+    },
+    {
+      "code": "D07_availability",
+      "label": "No slot / no pro / cancelled",
+      "customer_side": false,
+      "desc": "No professionals available, last-minute cancellation, long wait",
+      "n": 199,
+      "raw_share": 0.244,
+      "weighted_share": 0.035,
+      "share_in_repeat": 0.208,
+      "share_in_lapsed": 0.25,
+      "share_in_lapsed_loose": 0.333
+    },
+    {
+      "code": "D08_upsell_parts",
+      "label": "Upsell / parts / rate card surprise",
+      "customer_side": true,
+      "desc": "Unexpected extra charges, spare parts, gas refill, 'needs repair' pressure",
+      "n": 93,
+      "raw_share": 0.114,
+      "weighted_share": 0.018,
+      "share_in_repeat": 0.083,
+      "share_in_lapsed": 0.139,
+      "share_in_lapsed_loose": 0.175
+    },
+    {
+      "code": "D09_after_service_gap",
+      "label": "Problem after the job, hard to resolve",
+      "customer_side": true,
+      "desc": "Issue came back, redo/warranty/refund friction, support bots, no follow-up",
+      "n": 136,
+      "raw_share": 0.167,
+      "weighted_share": 0.012,
+      "share_in_repeat": 0.167,
+      "share_in_lapsed": 0.278,
+      "share_in_lapsed_loose": 0.19
+    },
+    {
+      "code": "D10_app_support",
+      "label": "App, payment or support friction",
+      "customer_side": true,
+      "desc": "App bugs, payment, address, chatbot, can't reach a human",
+      "n": 275,
+      "raw_share": 0.337,
+      "weighted_share": 0.044,
+      "share_in_repeat": 0.319,
+      "share_in_lapsed": 0.389,
+      "share_in_lapsed_loose": 0.429
+    },
+    {
+      "code": "D11_trust_safety",
+      "label": "Trust, safety, damage",
+      "customer_side": false,
+      "desc": "Damage to property, safety concern, behaviour",
+      "n": 54,
+      "raw_share": 0.066,
+      "weighted_share": 0.014,
+      "share_in_repeat": 0.014,
+      "share_in_lapsed": 0.167,
+      "share_in_lapsed_loose": 0.095
+    },
+    {
+      "code": "D12_habit_convenience",
+      "label": "Convenience / reliability habit (positive)",
+      "customer_side": true,
+      "desc": "On time, hassle-free, 'my go-to', 'always use', trust built",
+      "n": 77,
+      "raw_share": 0.094,
+      "weighted_share": 0.262,
+      "share_in_repeat": 0.292,
+      "share_in_lapsed": 0.0,
+      "share_in_lapsed_loose": 0.016
+    },
+    {
+      "code": "D13_favourite_pro",
+      "label": "Wants the same pro again (positive)",
+      "customer_side": true,
+      "desc": "Asks for same professional, rebooks a named pro",
+      "n": 12,
+      "raw_share": 0.015,
+      "weighted_share": 0.017,
+      "share_in_repeat": 0.083,
+      "share_in_lapsed": 0.0,
+      "share_in_lapsed_loose": 0.0
+    },
+    {
+      "code": "D14_multi_category",
+      "label": "Expanded to other categories (positive)",
+      "customer_side": true,
+      "desc": "Uses UC for several services, discovered another category",
+      "n": 22,
+      "raw_share": 0.027,
+      "weighted_share": 0.073,
+      "share_in_repeat": 0.153,
+      "share_in_lapsed": 0.0,
+      "share_in_lapsed_loose": 0.0
+    },
+    {
+      "code": "D15_planned_maintenance",
+      "label": "Planned / routine maintenance mindset",
+      "customer_side": true,
+      "desc": "Seasonal or scheduled: AC before summer, pest every 3 months, Diwali clean",
+      "n": 2,
+      "raw_share": 0.002,
+      "weighted_share": 0.006,
+      "share_in_repeat": 0.014,
+      "share_in_lapsed": 0.0,
+      "share_in_lapsed_loose": 0.0
+    }
+  ],
+  "categories": {
+    "ac_appliance": 121,
+    "cleaning": 96,
+    "plumb_elec_carp": 67,
+    "native": 61,
+    "salon_women": 33,
+    "instahelp": 14,
+    "painting": 8,
+    "salon_men": 8,
+    "pest": 3
+  },
+  "agreement": [
+    {
+      "code": "D01_no_trigger",
+      "llm_pos": 0,
+      "rules_pos": 5,
+      "precision": 0.0,
+      "recall": null
+    },
+    {
+      "code": "D02_category_blindspot",
+      "llm_pos": 2,
+      "rules_pos": 2,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "code": "D03_direct_to_pro",
+      "llm_pos": 3,
+      "rules_pos": 17,
+      "precision": 0.12,
+      "recall": 0.67
+    },
+    {
+      "code": "D04_local_network",
+      "llm_pos": 20,
+      "rules_pos": 35,
+      "precision": 0.54,
+      "recall": 0.95
+    },
+    {
+      "code": "D05_price",
+      "llm_pos": 107,
+      "rules_pos": 34,
+      "precision": 0.68,
+      "recall": 0.21
+    },
+    {
+      "code": "D06_pro_variance",
+      "llm_pos": 28,
+      "rules_pos": 77,
+      "precision": 0.03,
+      "recall": 0.07
+    },
+    {
+      "code": "D07_availability",
+      "llm_pos": 199,
+      "rules_pos": 217,
+      "precision": 0.65,
+      "recall": 0.7
+    },
+    {
+      "code": "D08_upsell_parts",
+      "llm_pos": 93,
+      "rules_pos": 49,
+      "precision": 0.67,
+      "recall": 0.35
+    },
+    {
+      "code": "D09_after_service_gap",
+      "llm_pos": 136,
+      "rules_pos": 124,
+      "precision": 0.7,
+      "recall": 0.64
+    },
+    {
+      "code": "D10_app_support",
+      "llm_pos": 275,
+      "rules_pos": 200,
+      "precision": 0.74,
+      "recall": 0.54
+    },
+    {
+      "code": "D11_trust_safety",
+      "llm_pos": 54,
+      "rules_pos": 44,
+      "precision": 0.68,
+      "recall": 0.56
+    },
+    {
+      "code": "D12_habit_convenience",
+      "llm_pos": 77,
+      "rules_pos": 103,
+      "precision": 0.38,
+      "recall": 0.51
+    },
+    {
+      "code": "D13_favourite_pro",
+      "llm_pos": 12,
+      "rules_pos": 7,
+      "precision": 0.71,
+      "recall": 0.42
+    },
+    {
+      "code": "D14_multi_category",
+      "llm_pos": 22,
+      "rules_pos": 8,
+      "precision": 0.38,
+      "recall": 0.14
+    },
+    {
+      "code": "D15_planned_maintenance",
+      "llm_pos": 2,
+      "rules_pos": 16,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ],
+  "community": {
+    "n": 145,
+    "by_source": {
+      "App Store India, older reviews curated for re-booking relevance": 88,
+      "consumercomplaints.in": 46,
+      "Trustpilot (IN reviewer; short excerpt)": 11
+    },
+    "llm_labelled": 145,
+    "drivers": {
+      "D09_after_service_gap": 45,
+      "D10_app_support": 35,
+      "D07_availability": 30,
+      "D04_local_network": 29,
+      "D05_price": 28,
+      "D06_pro_variance": 22,
+      "D11_trust_safety": 22,
+      "D08_upsell_parts": 21,
+      "D14_multi_category": 17,
+      "D12_habit_convenience": 16,
+      "D03_direct_to_pro": 11,
+      "D13_favourite_pro": 11,
+      "D15_planned_maintenance": 6,
+      "D02_category_blindspot": 5
+    },
+    "stage_mix": {
+      "after": 0.497,
+      "delivery": 0.372,
+      "booking": 0.11,
+      "next_need": 0.021
+    },
+    "return_mix": {
+      "repeat": 65,
+      "unknown": 46,
+      "lapsed": 21,
+      "first": 13
+    },
+    "split": {
+      "repeat": {
+        "n": 65,
+        "D01_no_trigger": 0.0,
+        "D02_category_blindspot": 0.015,
+        "D03_direct_to_pro": 0.0,
+        "D04_local_network": 0.046,
+        "D05_price": 0.123,
+        "D06_pro_variance": 0.215,
+        "D07_availability": 0.215,
+        "D08_upsell_parts": 0.077,
+        "D09_after_service_gap": 0.308,
+        "D10_app_support": 0.323,
+        "D11_trust_safety": 0.138,
+        "D12_habit_convenience": 0.2,
+        "D13_favourite_pro": 0.154,
+        "D14_multi_category": 0.231,
+        "D15_planned_maintenance": 0.062
+      },
+      "lapsed": {
+        "n": 21,
+        "D01_no_trigger": 0.0,
+        "D02_category_blindspot": 0.048,
+        "D03_direct_to_pro": 0.048,
+        "D04_local_network": 0.19,
+        "D05_price": 0.19,
+        "D06_pro_variance": 0.143,
+        "D07_availability": 0.429,
+        "D08_upsell_parts": 0.048,
+        "D09_after_service_gap": 0.19,
+        "D10_app_support": 0.238,
+        "D11_trust_safety": 0.095,
+        "D12_habit_convenience": 0.048,
+        "D13_favourite_pro": 0.048,
+        "D14_multi_category": 0.0,
+        "D15_planned_maintenance": 0.0
+      }
+    },
+    "examples": [
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D07_availability|D09_after_service_gap|D14_multi_category",
+        "evidence": "professional denied to turn up and I was stranded"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D05_price|D04_local_network|D07_availability",
+        "evidence": "your local AC service guy will always come with a support staff"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D07_availability|D04_local_network|D10_app_support",
+        "evidence": "better to go to a local salon than choosing UC coz it\u2019s not reliable"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D03_direct_to_pro|D07_availability",
+        "evidence": "you pay me directly and cancel the UC order"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D05_price|D04_local_network",
+        "evidence": "my neighbour call Hitachi guy they did same work for Rs. 2,200"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D12_habit_convenience|D04_local_network|D14_multi_category",
+        "evidence": "go to app if you don\u2019t know local vendors"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D05_price|D06_pro_variance|D04_local_network",
+        "evidence": "premium versus what you had to pay hiring local people"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D06_pro_variance|D13_favourite_pro|D11_trust_safety",
+        "evidence": "assigned me same beautician but she calls me 15 minutes before"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D14_multi_category|D06_pro_variance|D07_availability",
+        "evidence": "have used all of their services"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D07_availability|D14_multi_category",
+        "evidence": "technician turned down last minute on 2 instances"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D04_local_network|D11_trust_safety|D09_after_service_gap",
+        "evidence": "Better to avoid them and contact your local vendor"
+      },
+      {
+        "source": "App Store India, older reviews curated for re-booking relevance",
+        "drivers": "D12_habit_convenience|D14_multi_category|D05_price",
+        "evidence": "Will always be a regular customer in future"
+      }
+    ]
+  },
+  "lapsed_audit": {
+    "claude_lapsed": 63,
+    "strict_lapsed": 36,
+    "manual_check": "20 random Claude-lapsed items read by hand: 10 explicitly said they stopped or switched; 10 were complaints only"
+  },
+  "stage_mix_raw": {
+    "delivery": 0.492,
+    "after": 0.321,
+    "booking": 0.15,
+    "next_need": 0.033,
+    "need": 0.004
+  },
+  "return_mix_raw": {
+    "unknown": 625,
+    "repeat": 72,
+    "lapsed": 63,
+    "first": 55
+  },
+  "return_agreement": 0.766,
+  "opportunities": [
+    {
+      "name": "Next-need capture",
+      "drivers": [
+        "D01_no_trigger",
+        "D02_category_blindspot",
+        "D04_local_network",
+        "D03_direct_to_pro",
+        "D15_planned_maintenance"
+      ],
+      "scope": "Yes",
+      "read": "Rare in app reviews, frequent in community posts: the silent gap. Best fit for the constraints.",
+      "reach": 0.014,
+      "in_repeat": 0.042,
+      "in_lapsed": 0.194,
+      "community": 51
+    },
+    {
+      "name": "Relationship across categories",
+      "drivers": [
+        "D12_habit_convenience",
+        "D14_multi_category",
+        "D13_favourite_pro"
+      ],
+      "scope": "Yes",
+      "read": "What returners describe. It is an outcome to grow, not a cause on its own.",
+      "reach": 0.309,
+      "in_repeat": 0.417,
+      "in_lapsed": 0.0,
+      "community": 44
+    },
+    {
+      "name": "After-service confidence",
+      "drivers": [
+        "D09_after_service_gap",
+        "D08_upsell_parts"
+      ],
+      "scope": "Partly (customer-side info only)",
+      "read": "High reach but mostly complaint-driven; a job card and re-do window awareness help.",
+      "reach": 0.028,
+      "in_repeat": 0.222,
+      "in_lapsed": 0.389,
+      "community": 66
+    },
+    {
+      "name": "Booking reliability",
+      "drivers": [
+        "D07_availability",
+        "D10_app_support"
+      ],
+      "scope": "Mostly no (supply and ops)",
+      "read": "Loud, but largely InstaHelp and supply; not fixable from the customer side.",
+      "reach": 0.072,
+      "in_repeat": 0.458,
+      "in_lapsed": 0.528,
+      "community": 65
+    },
+    {
+      "name": "Price and pro quality",
+      "drivers": [
+        "D05_price",
+        "D06_pro_variance",
+        "D11_trust_safety"
+      ],
+      "scope": "No (pricing and pro management excluded)",
+      "read": "Out of scope by the brief.",
+      "reach": 0.078,
+      "in_repeat": 0.222,
+      "in_lapsed": 0.417,
+      "community": 72
+    }
+  ],
+  "n_repeat": 72,
+  "n_lapsed": 36,
+  "source_names": {
+    "play_store": "Google Play reviews (India, English, newest + most relevant)",
+    "app_store": "Apple App Store reviews (India, public RSS feed, newest 500)"
+  },
+  "blocked_sources": [
+    "Reddit (403 to scripts; workarounds not used)",
+    "Quora (403)",
+    "MouthShut (403)",
+    "YouTube comments (need JS or a logged-in API)",
+    "complaintboard.in (connection failed)"
+  ],
+  "public_docs": [
+    {
+      "name": "Shareholder letter Q2 FY26",
+      "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf"
+    },
+    {
+      "name": "Shareholder letter Q3 FY26",
+      "url": "https://nsearchives.nseindia.com/corporate/URBANCO_23012026153501_UC_Shareholders_Letter_23012026.pdf"
+    },
+    {
+      "name": "Earnings call transcript Q3 FY26",
+      "url": "https://bsmedia.business-standard.com/_media/bs/data/announcements/bse/31012026/303452a6-6035-4dc6-9e0f-5c9b5a0c31ad.pdf"
+    },
+    {
+      "name": "Shareholder letter Q2 FY27",
+      "url": "https://nsearchives.nseindia.com/corporate/URBANCO_16102026160706_Urban_Company_Shareholders_Letter_Q2_FY27.pdf"
+    }
+  ],
+  "repo": "https://github.com/aamirkn98-byte/home-rebooking-study"
+}
